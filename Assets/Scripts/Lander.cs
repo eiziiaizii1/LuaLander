@@ -12,6 +12,7 @@ public class Lander : MonoBehaviour
     public event EventHandler OnUpForce;
     public event EventHandler OnBeforeForce;
     public event EventHandler OnCoinPickup;
+    public event EventHandler OnFuelPickup;
     public event EventHandler<OnLandedEventArgs> OnLanded;
     public event EventHandler<OnStateChangedEventArgs> OnStateChanged;
     public class OnStateChangedEventArgs : EventArgs
@@ -207,6 +208,7 @@ public class Lander : MonoBehaviour
             {
                 fuelAmount = maxFuel;
             }
+            OnFuelPickup?.Invoke(this, EventArgs.Empty);
             fuelPickup.DestroySelf();
         }
         if (collision.TryGetComponent<CoinPickup>(out CoinPickup coinPickup))

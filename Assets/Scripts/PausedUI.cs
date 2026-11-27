@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,9 +7,23 @@ public class PausedUI : MonoBehaviour
 {
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button mainMenuButton;
+    [SerializeField] private Button soundVolumeButton;
+    [SerializeField] TextMeshProUGUI  soundVolumeTextMesh;
+    [SerializeField] private Button musicVolumeButton;
+    [SerializeField] TextMeshProUGUI  musicVolumeTextMesh;
 
     private void Awake()
     {
+        soundVolumeButton.onClick.AddListener(() =>
+        {
+            SoundManager.Instance.ChangeSoundVolume();
+            soundVolumeTextMesh.text = "SOUND " + SoundManager.Instance.GetSoundVolume();
+        });
+        musicVolumeButton.onClick.AddListener(() =>
+        {
+            MusicManager.Instance.ChangeMusicVolume();
+            musicVolumeTextMesh.text = "MUSIC " + MusicManager.Instance.GetMusicVolume();
+        });
         resumeButton.onClick.AddListener(() =>
         {
             GameManager.Instance.UnPauseGame();
@@ -24,7 +39,7 @@ public class PausedUI : MonoBehaviour
         GameManager.Instance.onGameUnPaused += GameManager_OnGameUnPaused;
 
         
-
+        soundVolumeTextMesh.text = "SOUND" + SoundManager.Instance.GetSoundVolume();
         Hide();
     }
 
